@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Criminal Justice System</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            
+        }
+
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #ffc107;
+            --light-bg: #f8f9fa;
+            --dark-bg: #1a1a1a;
+            --text-light: #333;
+            --text-dark: #e0e0e0;
+            --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --card-shadow-dark: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-light);
+            background-color: var(--light-bg);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--text-dark);
+        }
+
+        /* ============= Header ============= */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            background-image:url(images.jpg) 
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0; 
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="%231e3c72"/><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            opacity: 0.5;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            animation: slideDown 0.8s ease;
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease;
+        }
+
+        .defense-info {
+            background: rgba(255, 193, 7, 0.2);
+            border: 2px solid var(--accent);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        /* ============= Dark Mode Toggle ============= */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            border: none;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(20deg);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* ============= Navigation ============= */
+        nav {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--card-shadow);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        nav li {
+            flex: 0 1 auto;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 16px 20px;
+            display: block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            background: rgba(255, 193, 7, 0.1);
+            padding-bottom: 13px;
+        }
+
+        /* ============= Container ============= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* ============= Sections ============= */
+        section {
+            margin: 60px 0;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        body.dark-mode section {
+            background: #2a2a2a;
+            box-shadow: var(--card-shadow-dark);
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ============= Headings ============= */
+        h2 {
+            color: var(--primary);
+            border-bottom: 4px solid var(--accent);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        body.dark-mode h2 {
+            color: var(--accent);
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+            border-left: 5px solid var(--accent);
+            padding-left: 20px;
+            animation: slideRight 0.5s ease;
+        }
+
+        h4 {
+            color: var(--primary);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        body.dark-mode h3, body.dark-mode h4 {
+            color: var(--accent);
+        }
+
+        /* ============= Cards ============= */
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #f0f3f7 100%);
+            border-left: 5px solid var(--secondary);
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .card {
+            background: linear-gradient(135deg, #333 0%, #2a2a2a 100%);
+            border-left-color: var(--accent);
+        }
+
+        .card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        /* ============= Info Boxes ============= */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 2px solid var(--primary);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        body.dark-mode .info-box {
+            background: linear-gradient(135deg, #1a3a52 0%, #0d1f2d 100%);
+            border-color: var(--accent);
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe082 100%);
+            border: 2px solid var(--accent);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        body.dark-mode .warning-box {
+            background: linear-gradient(135deg, #664d00 0%, #4d3700 100%);
+            border-color: var(--accent);
+        }
+
+        /* ============= Grid Layout ============= */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .grid-item {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 30px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .grid-item {
+            background: #2a2a2a;
+            border-color: var(--accent);
+        }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .grid-item:hover::before {
+            left: 100%;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary);
+        }
+
+        .grid-item h4 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.3em;
+        }
+
+        body.dark-mode .grid-item h4 {
+            color: var(--accent);
+        }
+
+        .grid-item .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        body.dark-mode .grid-item .icon {
+            color: var(--accent);
+        }
+
+        /* ============= Lists ============= */
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            transition: all 0.3s ease;
+            padding-left: 10px;
+        }
+
+        li:hover {
+            padding-left: 20px;
+            color: var(--secondary);
+        }
+
+        body.dark-mode li:hover {
+            color: var(--accent);
+        }
+
+        /* ============= Tables ============= */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        table th {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        table td {
+            padding: 18px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        body.dark-mode table td {
+            border-bottom-color: #444;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+
+        body.dark-mode table tr:nth-child(even) {
+            background-color: #333;
+        }
+
+        table tr:hover {
+            background-color: rgba(255, 193, 7, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* ============= Timeline ============= */
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            padding-left: 80px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 4px solid var(--secondary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--accent);
+        }
+
+        body.dark-mode .timeline-item::before {
+            background: #2a2a2a;
+            border-color: var(--accent);
+        }
+
+        .timeline-item h4 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        /* ============= Badges ============= */
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.85em;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ============= Footer ============= */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        /* ============= Animations ============= */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ============= Responsive ============= */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            h3 {
+                font-size: 1.3em;
+            }
+
+            section {
+                padding: 30px 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav a {
+                text-align: center;
+            }
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .timeline-item {
+                padding-left: 60px;
+            }
+
+            .timeline-item::before {
+                width: 30px;
+                height: 30px;
+                left: -5px;
+                top: 10px;
+            }
+        }
+
+        /* ============= Utility Classes ============= */
+        .highlight {
+            background-color: rgba(255, 193, 7, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid var(--accent);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-30 {
+            margin-top: 30px;
+        }
+
+        .mb-30 {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle Button -->
+    <button class="theme-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Header -->
+    <header>
+        <h1><i class="fas fa-gavel"></i> Introduction to Criminal Justice System</h1>
+        <p>A Comprehensive Overview of Law Enforcement, Courts, and Corrections</p>
+        
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#overview"><i class="fas fa-book"></i> Overview</a></li>
+            <li><a href="#history"><i class="fas fa-history"></i> History</a></li>
+            <li><a href="#components"><i class="fas fa-cube"></i> Components</a></li>
+            <li><a href="#crimes"><i class="fas fa-scale-balanced"></i> Crimes</a></li>
+            <li><a href="#process"><i class="fas fa-sitemap"></i> Process</a></li>
+            <li><a href="#law-enforcement"><i class="fas fa-police"></i> Law Enforcement</a></li>
+            <li><a href="#courts"><i class="fas fa-gavel"></i> Courts</a></li>
+            <li><a href="#corrections"><i class="fas fa-building"></i> Corrections</a></li>
+            <li><a href="#sentencing"><i class="fas fa-file-contract"></i> Sentencing</a></li>
+            <li><a href="#challenges"><i class="fas fa-exclamation"></i> Challenges</a></li>
+            <li><a href="#reform"><i class="fas fa-lightbulb"></i> Reform</a></li>
+            <li><a href="#references"><i class="fas fa-book-open"></i> References</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Overview Section -->
+        <section id="overview">
+            <h2><i class="fas fa-compass"></i> Overview & Definition</h2>
+            
+            <div class="info-box">
+                <strong>Definition:</strong> The criminal justice system is the integrated set of institutions, organizations, agencies, and procedures established by governmental authorities to enforce criminal laws, investigate alleged criminal conduct, prosecute offenders, and administer punishment to those convicted of crimes.
+            </div>
+
+            <h3>Purpose and Goals</h3>
+            <p>The criminal justice system has multiple interconnected purposes:</p>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Deterrence</h4>
+                    <p>Preventing individuals from committing crimes through fear of punishment</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-seedling"></i></div>
+                    <h4>Rehabilitation</h4>
+                    <p>Reforming offenders through education and treatment programs</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-balance-scale"></i></div>
+                    <h4>Retribution</h4>
+                    <p>Ensuring appropriate punishment proportional to crimes</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-lock"></i></div>
+                    <h4>Incapacitation</h4>
+                    <p>Removing dangerous individuals from society</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <h4>Public Protection</h4>
+                    <p>Safeguarding citizens from criminal harm</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-heart"></i></div>
+                    <h4>Victim Support</h4>
+                    <p>Providing justice and support to crime victims</p>
+                </div>
+            </div>
+
+            <h3>Key Principles</h3>
+            <ul>
+                <li><strong>Rule of Law:</strong> All individuals are subject to law</li>
+                <li><strong>Due Process:</strong> Fair treatment and established procedures</li>
+                <li><strong>Presumption of Innocence:</strong> Innocent until proven guilty</li>
+                <li><strong>Equal Protection:</strong> Laws applied equally to all</li>
+                <li><strong>Access to Justice:</strong> Right to seek legal remedies</li>
+                <li><strong>Proportionality:</strong> Punishments fit the crime</li>
+            </ul>
+        </section>
+
+        <!-- History Section -->
+        <section id="history">
+            <h2><i class="fas fa-history"></i> Historical Development</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Ancient Systems (3000 BC - 500 AD)</h4>
+                    <p>Early civilizations developed formal legal codes. The Code of Hammurabi (1754 BC) established proportional punishment. Roman law introduced due process concepts.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Medieval Period (500 - 1500)</h4>
+                    <p>Criminal justice administered by feudal lords and the Church. Trials were often arbitrary, torture was used to extract confessions, and capital punishment was common.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Age of Enlightenment (1600s - 1700s)</h4>
+                    <p>Philosophers promoted rational reform of criminal justice. Beccaria's "On Crimes and Punishments" argued for proportional punishment and abolition of torture.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>19th Century Reforms (1800s)</h4>
+                    <p>Introduction of prisons as primary punishment. Development of scientific criminology. Establishment of professional police forces.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>20th Century Development (1900s)</h4>
+                    <p>Professionalization of law enforcement. Introduction of juvenile justice systems. Expansion of appellate processes and constitutional protections.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Modern Era (1970s - Present)</h4>
+                    <p>Growing focus on victims' rights and alternative dispute resolution. Recent emphasis on criminal justice reform and rehabilitation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Components Section -->
+        <section id="components">
+            <h2><i class="fas fa-cube"></i> Main Components</h2>
+            
+            <div class="grid">
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-police"></i></div>
+                    <h4>Law Enforcement</h4>
+                    <p><strong>Primary Role:</strong> Investigating crimes and enforcing laws</p>
+                    <ul>
+                        <li>Crime prevention and patrol</li>
+                        <li>Crime investigation</li>
+                        <li>Suspect arrest</li>
+                        <li>Evidence collection</li>
+                    </ul>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-gavel"></i></div>
+                    <h4>Courts</h4>
+                    <p><strong>Primary Role:</strong> Adjudication and guilt determination</p>
+                    <ul>
+                        <li>Bail decisions</li>
+                        <li>Legal proceedings</li>
+                        <li>Verdict determination</li>
+                        <li>Sentencing</li>
+                    </ul>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-building"></i></div>
+                    <h4>Corrections</h4>
+                    <p><strong>Primary Role:</strong> Punishment and rehabilitation</p>
+                    <ul>
+                        <li>Custody and control</li>
+                        <li>Rehabilitation programs</li>
+                        <li>Probation supervision</li>
+                        <li>Parole management</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>The Criminal Justice Triangle</h3>
+                <p>These three components work together interdependently to maintain the flow of justice from investigation through rehabilitation and reintegration.</p>
+            </div>
+        </section>
+
+        <!-- Types of Crimes Section -->
+        <section id="crimes">
+            <h2><i class="fas fa-scale-balanced"></i> Types of Crimes</h2>
+            
+            <h3>By Severity Level</h3>
+
+            <table>
+                <tr>
+                    <th><i class="fas fa-layer-group"></i> Category</th>
+                    <th><i class="fas fa-definition"></i> Definition</th>
+                    <th><i class="fas fa-gavel"></i> Penalties</th>
+                    <th><i class="fas fa-examples"></i> Examples</th>
+                </tr>
+                <tr>
+                    <td><strong>Felonies</strong></td>
+                    <td>Serious crimes with sentences over 1 year</td>
+                    <td>Imprisonment, fines, probation</td>
+                    <td>Murder, rape, robbery, burglary</td>
+                </tr>
+                <tr>
+                    <td><strong>Misdemeanors</strong></td>
+                    <td>Less serious crimes with sentences up to 1 year</td>
+                    <td>Jail (up to 1 year), fines</td>
+                    <td>Petty theft, simple assault, DUI</td>
+                </tr>
+                <tr>
+                    <td><strong>Infractions</strong></td>
+                    <td>Minor violations, often administrative</td>
+                    <td>Fines, citations, community service</td>
+                    <td>Traffic violations, parking tickets</td>
+                </tr>
+            </table>
+
+            <h3>By Type of Offense</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4><i class="fas fa-fist-raised"></i> Violent Crimes</h4>
+                    <ul>
+                        <li>Murder/Homicide</li>
+                        <li>Assault and Battery</li>
+                        <li>Sexual Assault</li>
+                        <li>Robbery</li>
+                        <li>Kidnapping</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-lock-open"></i> Property Crimes</h4>
+                    <ul>
+                        <li>Larceny/Theft</li>
+                        <li>Burglary</li>
+                        <li>Arson</li>
+                        <li>Auto Theft</li>
+                        <li>Fraud</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-pills"></i> Drug Crimes</h4>
+                    <ul>
+                        <li>Possession</li>
+                        <li>Distribution/Sale</li>
+                        <li>Trafficking</li>
+                        <li>DUI/DWI</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-briefcase"></i> White-Collar Crimes</h4>
+                    <ul>
+                        <li>Fraud</li>
+                        <li>Embezzlement</li>
+                        <li>Money Laundering</li>
+                        <li>Insider Trading</li>
+                        <li>Tax Evasion</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-wifi"></i> Cyber Crimes</h4>
+                    <ul>
+                        <li>Hacking</li>
+                        <li>Phishing</li>
+                        <li>Identity Theft</li>
+                        <li>Cyberstalking</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-users-slash"></i> Public Order Crimes</h4>
+                    <ul>
+                        <li>Disorderly Conduct</li>
+                        <li>Prostitution</li>
+                        <li>Loitering</li>
+                        <li>Vagrancy</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Criminal Process Section -->
+        <section id="process">
+            <h2><i class="fas fa-sitemap"></i> Criminal Justice Process</h2>
+            
+            <p>The criminal justice process is a series of sequential steps providing important safeguards:</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4><span class="badge">1</span> Investigation</h4>
+                    <p>Police respond to crime reports and conduct investigations to gather evidence and identify suspects.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="badge">2</span> Arrest</h4>
+                    <p>Law enforcement takes a person into custody based on probable cause. Miranda Rights must be provided before interrogation.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="badge">3</span> Booking</h4>
+                    <p>Personal information and alleged offense are recorded at the police station.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="badge">4</span> Initial Appearance</h4>
+                    <p>Defendant appears before a judge within 24-72 hours. Rights are explained and bail is set.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="badge">5</span> Preliminary Hearing</h4>
+                    <p>Judge determines if sufficient probable cause exists to believe the defendant committed the crime.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="badge">6</span> Arraignment</h4>
+                    <p>Defendant enters a plea: guilty, not guilty, or no contest.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="badge">7</span> Discovery & Plea Negotiation</h4>
+                    <p>Both sides exchange evidence. Prosecution and defense may negotiate a guilty plea.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="badge">8</span> Trial</h4>
+                    <p>Case is presented before a jury or judge. Prosecution must prove guilt beyond reasonable doubt.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="badge">9</span> Verdict</h4>
+                    <p>Jury decides: guilty, not guilty, or not guilty by reason of insanity.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="badge">10</span> Sentencing</h4>
+                    <p>Judge imposes sentence considering guidelines, defendant's background, and victim impact.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="badge">11</span> Appeals</h4>
+                    <p>Convicted defendant may appeal to a higher court based on claimed legal errors.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4><span class="badge">12</span> Post-Conviction Relief</h4>
+                    <p>Defendants may petition for habeas corpus or file motions for new trial.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h3><i class="fas fa-shield-alt"></i> Constitutional Protections</h3>
+                <ul>
+                    <li><strong>4th Amendment:</strong> Protection against unreasonable searches and seizures</li>
+                    <li><strong>5th Amendment:</strong> Right to remain silent; protection against self-incrimination</li>
+                    <li><strong>6th Amendment:</strong> Right to counsel, speedy trial, jury trial, confrontation of witnesses</li>
+                    <li><strong>8th Amendment:</strong> Protection against cruel and unusual punishment</li>
+                    <li><strong>14th Amendment:</strong> Due process and equal protection rights</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Law Enforcement Section -->
+        <section id="law-enforcement">
+            <h2><i class="fas fa-police"></i> Law Enforcement</h2>
+
+            <h3>Structure and Organization</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4><i class="fas fa-landmark"></i> Federal Level</h4>
+                    <ul>
+                        <li><strong>FBI:</strong> Federal crimes, terrorism, civil rights</li>
+                        <li><strong>DEA:</strong> Drug manufacturing and trafficking</li>
+                        <li><strong>ATF:</strong> Firearms, explosives, alcohol/tobacco</li>
+                        <li><strong>Secret Service:</strong> Presidential protection, counterfeiting</li>
+                        <li><strong>ICE:</strong> Immigration and customs enforcement</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-map"></i> State Level</h4>
+                    <ul>
+                        <li><strong>State Police:</strong> Enforce state laws and traffic safety</li>
+                        <li><strong>State Investigative Agencies:</strong> Multi-county investigations</li>
+                        <li><strong>Bureau of Investigation:</strong> Support to local agencies</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-building"></i> Local Level</h4>
+                    <ul>
+                        <li><strong>Municipal Police:</strong> Handle most reported crimes</li>
+                        <li><strong>Sheriff's Offices:</strong> Unincorporated areas and jails</li>
+                        <li><strong>Specialized Agencies:</strong> Transit, campus, port police</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Functions of Law Enforcement</h3>
+
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Description</th>
+                    <th>Examples</th>
+                </tr>
+                <tr>
+                    <td><strong>Prevention</strong></td>
+                    <td>Preventing crime through visible presence</td>
+                    <td>Patrol, community policing</td>
+                </tr>
+                <tr>
+                    <td><strong>Investigation</strong></td>
+                    <td>Investigating reported crimes</td>
+                    <td>Crime scene investigation, witness interviews</td>
+                </tr>
+                <tr>
+                    <td><strong>Apprehension</strong></td>
+                    <td>Arresting suspects based on probable cause</td>
+                    <td>Traffic stops, warrant arrests</td>
+                </tr>
+                <tr>
+                    <td><strong>Traffic Enforcement</strong></td>
+                    <td>Enforcing traffic laws</td>
+                    <td>Speed enforcement, DUI checkpoints</td>
+                </tr>
+                <tr>
+                    <td><strong>Order Maintenance</strong></td>
+                    <td>Maintaining public peace</td>
+                    <td>Disturbance response, crowd management</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Courts Section -->
+        <section id="courts">
+            <h2><i class="fas fa-gavel"></i> The Court System</h2>
+
+            <h3>Structure of U.S. Courts</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4><i class="fas fa-tree"></i> State Court System</h4>
+                    <p>Handles ~95% of cases</p>
+                    <ul>
+                        <li>Trial Courts (Lower)</li>
+                        <li>Appellate Courts</li>
+                        <li>State Supreme Court</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-university"></i> Federal Court System</h4>
+                    <p>Handles federal crimes and constitutional issues</p>
+                    <ul>
+                        <li>U.S. District Courts</li>
+                        <li>U.S. Courts of Appeals</li>
+                        <li>U.S. Supreme Court</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Key Personnel</h3>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-hammer"></i></div>
+                    <h4>Judges</h4>
+                    <p>Preside over cases, rule on legal matters, ensure fair proceedings, and impose sentences.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-briefcase"></i></div>
+                    <h4>Prosecutors</h4>
+                    <p>Represent the government and people in criminal cases. Decide whether to prosecute and present evidence.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Defense Attorneys</h4>
+                    <p>Represent the defendant and protect constitutional rights. Challenge evidence and advocate for favorable outcomes.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <h4>Jurors</h4>
+                    <p>Ordinary citizens who hear evidence and determine guilt or innocence. Provide check on prosecutorial power.</p>
+                </div>
+            </div>
+
+            <h3>Specialized Courts</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4><i class="fas fa-pills"></i> Drug Courts</h4>
+                    <p>Focus on treating addiction rather than punishment. High success rates in reducing recidivism.</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-brain"></i> Mental Health Courts</h4>
+                    <p>Divert defendants with mental illness into treatment. Combines accountability with mental health services.</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-graduation-cap"></i> Juvenile Courts</h4>
+                    <p>Handle cases involving minors. Focus is on rehabilitation, not punishment. Cases are confidential.</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-handshake"></i> Restorative Justice</h4>
+                    <p>Bring together offenders, victims, and community to repair harm and promote accountability.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Corrections Section -->
+        <section id="corrections">
+            <h2><i class="fas fa-building"></i> The Corrections System</h2>
+
+            <h3>Types of Correctional Facilities</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4><i class="fas fa-lock"></i> Jails</h4>
+                    <ul>
+                        <li>Locally operated (county sheriff)</li>
+                        <li>Hold pre-trial defendants and short-sentence offenders</li>
+                        <li>Highly transient population</li>
+                        <li>740,000+ held daily in U.S.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-network-wired"></i> Prisons</h4>
+                    <ul>
+                        <li>State, federal, and private facilities</li>
+                        <li>Hold long-sentence offenders (1+ years)</li>
+                        <li>1.2 million+ incarcerated in U.S. prisons</li>
+                        <li>Various security levels (minimum to supermax)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Community-Based Corrections</h3>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-clipboard-check"></i></div>
+                    <h4>Probation</h4>
+                    <p>Conditional supervised release in community instead of incarceration. 3.7 million+ on probation in U.S.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-door-open"></i></div>
+                    <h4>Parole</h4>
+                    <p>Conditional early release from prison after serving portion of sentence. 860,000+ on parole in U.S.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-satellite"></i></div>
+                    <h4>Electronic Monitoring</h4>
+                    <p>House arrest with electronic bracelet monitoring to track location and compliance.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-heart"></i></div>
+                    <h4>Community Service</h4>
+                    <p>Unpaid work for community benefit. Provides restitution while maintaining community ties.</p>
+                </div>
+            </div>
+
+            <h3>Rehabilitation Programs</h3>
+
+            <table>
+                <tr>
+                    <th>Program Type</th>
+                    <th>Description</th>
+                    <th>Benefits</th>
+                </tr>
+                <tr>
+                    <td><strong>Education</strong></td>
+                    <td>GED, vocational training, college courses</td>
+                    <td>Improved employability, reduced recidivism</td>
+                </tr>
+                <tr>
+                    <td><strong>Substance Abuse Treatment</strong></td>
+                    <td>Address addiction and root causes of crime</td>
+                    <td>Lower recidivism rates, healthier individuals</td>
+                </tr>
+                <tr>
+                    <td><strong>Mental Health Services</strong></td>
+                    <td>Counseling and medication management</td>
+                    <td>Better coping skills, fewer incidents</td>
+                </tr>
+                <tr>
+                    <td><strong>Vocational Training</strong></td>
+                    <td>Job skills in carpentry, plumbing, welding</td>
+                    <td>Employment readiness, stable income</td>
+                </tr>
+                <tr>
+                    <td><strong>Cognitive Behavioral Therapy</strong></td>
+                    <td>Address thinking patterns related to crime</td>
+                    <td>Better decision-making, behavior change</td>
+                </tr>
+            </table>
+
+            <div class="info-box">
+                <h4>Recidivism Statistics</h4>
+                <ul>
+                    <li>68% of released prisoners re-arrested within 3 years</li>
+                    <li>77% within 5 years</li>
+                    <li>Higher rates indicate rehabilitation system failure</li>
+                    <li>Quality reentry programs significantly reduce recidivism</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Sentencing Section -->
+        <section id="sentencing">
+            <h2><i class="fas fa-file-contract"></i> Sentencing Guidelines</h2>
+
+            <h3>Sentencing Philosophies</h3>
+
+            <table>
+                <tr>
+                    <th>Philosophy</th>
+                    <th>Focus</th>
+                    <th>Approach</th>
+                </tr>
+                <tr>
+                    <td><strong>Retribution</strong></td>
+                    <td>Punishment deserved based on crime</td>
+                    <td>Proportional punishment ("just deserts")</td>
+                </tr>
+                <tr>
+                    <td><strong>Deterrence</strong></td>
+                    <td>Prevent future crimes through punishment</td>
+                    <td>Specific and general deterrence</td>
+                </tr>
+                <tr>
+                    <td><strong>Rehabilitation</strong></td>
+                    <td>Reform the offender</td>
+                    <td>Education, training, therapy programs</td>
+                </tr>
+                <tr>
+                    <td><strong>Incapacitation</strong></td>
+                    <td>Prevent future crimes through incarceration</td>
+                    <td>Long sentences or life imprisonment</td>
+                </tr>
+                <tr>
+                    <td><strong>Restorative</strong></td>
+                    <td>Repair harm and community healing</td>
+                    <td>Restitution, community service, mediation</td>
+                </tr>
+            </table>
+
+            <h3>Types of Sentences</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4><i class="fas fa-hourglass-end"></i> Determinate</h4>
+                    <p>Fixed sentence with specific length (e.g., "10 years"). Judge has limited discretion.</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-arrows-alt-h"></i> Indeterminate</h4>
+                    <p>Sentence given as range (e.g., "5-10 years"). Parole board determines actual release date.</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-gavel"></i> Mandatory Minimum</h4>
+                    <p>Minimum sentence specified by law that judge must impose. Often applied to serious crimes.</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-dollar-sign"></i> Alternative Sentences</h4>
+                    <p>Fines, community service, probation, restitution, house arrest, or combination thereof.</p>
+                </div>
+            </div>
+
+            <h3>Sentencing Considerations</h3>
+
+            <ul>
+                <li>Seriousness and nature of the offense</li>
+                <li>Defendant's prior criminal record</li>
+                <li>Defendant's age, education, and employment history</li>
+                <li>Family situation and dependents</li>
+                <li>Mental health and substance abuse issues</li>
+                <li>Remorse and acceptance of responsibility</li>
+                <li>Victim impact statements</li>
+                <li>Relevant sentencing guidelines</li>
+                <li>Community impact and public safety concerns</li>
+            </ul>
+        </section>
+
+        <!-- Challenges Section -->
+        <section id="challenges">
+            <h2><i class="fas fa-exclamation-triangle"></i> Challenges & Issues</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <h4><i class="fas fa-users-slash"></i> Mass Incarceration</h4>
+                    <p>U.S. incarcerates more people than any other country. Over 2.3 million incarcerated. Broken families and communities, particularly in communities of color.</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-not-equal"></i> Racial Disparities</h4>
+                    <p>African Americans: 13% of population but 40% of incarcerated. Significant disparities at every system level.</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-home"></i> Overcrowding</h4>
+                    <p>Many facilities operate at 125-150% capacity. Creates unsafe conditions, limits rehabilitation programs, increases violence.</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-face-frown"></i> Wrongful Convictions</h4>
+                    <p>375+ exonerations from death row or lengthy sentences. Causes: eyewitness misidentification, inadequate legal representation, prosecutorial misconduct.</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-chart-line"></i> High Recidivism</h4>
+                    <p>68% re-arrested within 3 years. Indicates rehabilitation system failure and inadequate reentry support.</p>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-coins"></i> Cost & Resources</h4>
+                    <p>Corrections budget over $80 billion annually. Average $30,000-60,000 per inmate per year.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h3>System-Wide Issues</h3>
+                <ul>
+                    <li>Violence and gang activity within facilities</li>
+                    <li>Sexual abuse (inmate and staff perpetrated)</li>
+                    <li>Mental health crisis in prisons</li>
+                    <li>Inadequate medical care</li>
+                    <li>Police brutality and excessive force</li>
+                    <li>Accountability gaps in law enforcement</li>
+                    <li>Collateral consequences limiting opportunities</li>
+                    <li>School-to-prison pipeline for juveniles</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Reform Section -->
+        <section id="reform">
+            <h2><i class="fas fa-lightbulb"></i> Criminal Justice Reform</h2>
+
+            <h3>Reform Initiatives</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h4><i class="fas fa-prescription-bottle"></i> Sentencing Reform</h4>
+                    <ul>
+                        <li>Eliminating mandatory minimums</li>
+                        <li>Reducing sentence length</li>
+                        <li>Risk assessment tools</li>
+                        <li>Good time credits</li>
+                        <li>Early release programs</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-hospital"></i> Police Reform</h4>
+                    <ul>
+                        <li>De-escalation training</li>
+                        <li>Community policing</li>
+                        <li>Implicit bias training</li>
+                        <li>Use of force policies</li>
+                        <li>Body cameras and accountability</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-hands"></i> Reentry Programs</h4>
+                    <ul>
+                        <li>Employment assistance</li>
+                        <li>Housing support</li>
+                        <li>Substance abuse treatment</li>
+                        <li>Mental health services</li>
+                        <li>Family reconnection</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-sync-alt"></i> Restorative Justice</h4>
+                    <ul>
+                        <li>Victim-offender mediation</li>
+                        <li>Restitution programs</li>
+                        <li>Community circles</li>
+                        <li>Conferencing</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-filter"></i> Diversion Programs</h4>
+                    <ul>
+                        <li>Drug courts</li>
+                        <li>Mental health courts</li>
+                        <li>Veterans' courts</li>
+                        <li>Juvenile diversion</li>
+                        <li>Pre-trial diversion</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4><i class="fas fa-file-invoice"></i> Collateral Relief</h4>
+                    <ul>
+                        <li>Record expungement</li>
+                        <li>Voting rights restoration</li>
+                        <li>Occupational licensing</li>
+                        <li>Housing assistance</li>
+                        <li>Government benefits access</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Recent Legislation</h3>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>First Step Act (2018)</h4>
+                    <p>Federal legislation reducing prison sentences for certain drug offenses and improving rehabilitation programs.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Second Chance Act (2007)</h4>
+                    <p>Provides grants and support for reentry programs helping formerly incarcerated individuals.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Fair Sentencing Act (2010)</h4>
+                    <p>Reduces disparity between crack and powder cocaine sentences, addressing racial disparities.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>State-Level Reforms</h4>
+                    <p>Many states passing sentencing reform bills reducing mandatory minimums and increasing earned time credits.</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3><i class="fas fa-target"></i> Future Direction</h3>
+                <p>The future of criminal justice likely involves greater emphasis on rehabilitation, diversion, and restorative justice rather than purely punitive approaches. Evidence-based reforms that reduce incarceration while maintaining public safety show promise for creating a more just and effective system.</p>
+            </div>
+        </section>
+
+        <!-- References Section -->
+        <section id="references">
+            <h2><i class="fas fa-book-open"></i> References & Sources</h2>
+
+            <h3>Foundational Texts</h3>
+
+            <ul>
+                <li><strong>Cole, G. F., Smith, C. E., & DeJong, C. (2019).</strong> <em>The American System of Criminal Justice</em> (16th ed.). Cengage Learning.</li>
+                <li><strong>Schmalleger, F. (2021).</strong> <em>Criminal Justice Today: An Introductory Text for the 21st Century</em> (15th ed.). Pearson.</li>
+                <li><strong>Siegel, L. J. (2021).</strong> <em>Criminology: The Core</em> (7th ed.). Cengage Learning.</li>
+            </ul>
+
+            <h3>History and Development</h3>
+
+            <ul>
+                <li><strong>Friedman, L. M. (1993).</strong> <em>Crime and Punishment in American History</em>. Basic Books.</li>
+                <li><strong>Walker, S. (2015).</strong> <em>The Color of Justice: Race, Ethnicity, and Crime in America</em> (5th ed.). Cengage Learning.</li>
+            </ul>
+
+            <h3>Law Enforcement</h3>
+
+            <ul>
+                <li><strong>Braga, A. A., Papachristos, A. V., & Hureau, D. M. (2014).</strong> The effects of hot spots policing on crime. <em>Journal of the American Statistical Association</em>, 109(505), 1584-1594.</li>
+                <li><strong>Skogan, W. G., & Frydl, K. (Eds.). (2004).</strong> <em>Fairness and Effectiveness in Policing</em>. National Academies Press.</li>
+                <li><strong>National Institute of Justice. (2019).</strong> <em>Policing Overview</em>. U.S. Department of Justice.</li>
+            </ul>
+
+            <h3>Courts and Legal Process</h3>
+
+            <ul>
+                <li><strong>Abramson, J. (1994).</strong> <em>We, the Jury: The Jury System and the Ideal of Democracy</em>. Basic Books.</li>
+                <li><strong>Mustard, D. B. (2001).</strong> The impacts of race on judicial decisions. <em>Journal of Political Economy</em>, 109(2), 365-383.</li>
+            </ul>
+
+            <h3>Corrections and Incarceration</h3>
+
+            <ul>
+                <li><strong>Petersilia, J. (2003).</strong> <em>When Prisoners Come Home: Parole and Prisoner Reentry</em>. Oxford University Press.</li>
+                <li><strong>Pew Center on the States. (2021).</strong> <em>Prison Count: Rising Incarceration Rates</em>. The Pew Charitable Trusts.</li>
+                <li><strong>Sawyer, W., & Wagner, P. (2020).</strong> <em>Mass Incarceration: The Whole Pie 2020</em>. Prison Policy Initiative.</li>
+                <li><strong>Carson, E. A. (2021).</strong> <em>Prisoners in 2020</em>. U.S. Bureau of Justice Statistics.</li>
+            </ul>
+
+            <h3>Sentencing and Disparities</h3>
+
+            <ul>
+                <li><strong>Mitchell, O. (2005).</strong> A meta-analysis of race and sentencing research. <em>Journal of Quantitative Criminology</em>, 21(4), 439-466.</li>
+                <li><strong>United States Sentencing Commission. (2021).</strong> <em>2021 Federal Sentencing Statistics</em>. U.S. Sentencing Commission.</li>
+            </ul>
+
+            <h3>Criminal Justice Reform</h3>
+
+            <ul>
+                <li><strong>Alexander, M. (2010).</strong> <em>The New Jim Crow: Mass Incarceration in the Age of Colorblindness</em>. The New Press.</li>
+                <li><strong>Tonry, M. (2019).</strong> <em>Sentencing Fragments: Penal Reform in America</em>. Oxford University Press.</li>
+                <li><strong>Western, B. (2018).</strong> <em>Homeward: Life in the Year After Prison</em>. Russell Sage Foundation.</li>
+            </ul>
+
+            <h3>Wrongful Convictions</h3>
+
+            <ul>
+                <li><strong>Innocence Project. (2021).</strong> <em>DNA Exonerations and the Criminal Justice System</em>. The Innocence Project.</li>
+                <li><strong>Garrett, B. L. (2011).</strong> <em>Convicting the Innocent: Where Criminal Prosecutions Go Wrong</em>. Harvard University Press.</li>
+                <li><strong>Gross, S. R., O'Brien, B., Hu, C., & Kennedy, E. H. (2014).</strong> Rate of false conviction of innocent defendants sentenced to death. <em>Proceedings of the National Academy of Sciences</em>, 111(20), 7230-7235.</li>
+            </ul>
+
+            <h3>Government and Statistical Sources</h3>
+
+            <ul>
+                <li><strong>Bureau of Justice Statistics. (2021).</strong> <em>Criminal Justice Data Systems</em>. U.S. Department of Justice.</li>
+                <li><strong>Federal Bureau of Investigation. (2020).</strong> <em>Crime in the United States 2020</em>. U.S. Department of Justice.</li>
+                <li><strong>Office of Justice Programs. (2021).</strong> <em>Office of Justice Programs Resources</em>. U.S. Department of Justice.</li>
+            </ul>
+
+            <h3>Professional Organizations</h3>
+
+            <ul>
+                <li><strong>American Bar Association. (2021).</strong> <em>Standards for the Criminal Justice System</em>. American Bar Association.</li>
+                <li><strong>American Correctional Association. (2021).</strong> <em>Standards and Best Practices</em>. American Correctional Association.</li>
+                <li><strong>International Association of Chiefs of Police. (2021).</strong> <em>Leadership and Law Enforcement Resources</em>.</li>
+            </ul>
+
+            <h3>Research Organizations</h3>
+
+            <ul>
+                <li><strong>The Sentencing Project. (2021).</strong> <em>Research and Advocacy on Criminal Justice Reform</em>.</li>
+                <li><strong>Prison Policy Initiative. (2021).</strong> <em>Research and Advocacy on Incarceration and Criminal Justice</em>.</li>
+            </ul>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section>
+            <h2><i class="fas fa-check-circle"></i> Conclusion</h2>
+
+            <p>The criminal justice system is a complex and multifaceted institution that plays a vital role in maintaining social order, protecting citizens, and administering justice. This comprehensive guide has covered the definition, history, components, processes, challenges, and reform initiatives related to the criminal justice system.</p>
+
+            <h3>Key Takeaways</h3>
+
+            <div class="grid">
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-cube"></i></div>
+                    <h4>Three Components</h4>
+                    <p>Law enforcement, courts, and corrections work together to enforce laws and administer justice.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>Constitutional Principles</h4>
+                    <p>Due process, presumption of innocence, and equal protection form the foundation.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-exclamation"></i></div>
+                    <h4>Serious Challenges</h4>
+                    <p>Mass incarceration, racial disparities, and wrongful convictions require ongoing reform.</p>
+                </div>
+
+                <div class="grid-item">
+                    <div class="icon"><i class="fas fa-lightbulb"></i></div>
+                    <h4>Reform Movement</h4>
+                    <p>Evidence-based reforms focusing on rehabilitation and restorative justice show promise.</p>
+                </div>
+            </div>
+
+            <div class="highlight mt-30">
+                <h3><i class="fas fa-heart"></i> Moving Forward</h3>
+                <p>As societies continue to grapple with crime, safety, and justice, the criminal justice system must balance the need to protect public safety with the imperative to treat all individuals fairly and with dignity. A more just and effective system is possible through evidence-based reforms, community engagement, and commitment to equal treatment under law.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Introduction to Criminal Justice System</strong></p>
+        <p>A Comprehensive Educational Resource for Understanding the U.S. Criminal Justice System</p>
+        <p>&copy; 2026 | All Rights Reserved | Educational Use</p>
+    </footer>
+
+    <!-- Dark Mode Script -->
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            // Save preference to localStorage
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+        }
+
+        // Load dark mode preference on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (isDarkMode) {
+                document.body.classList.add('dark-mode');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
